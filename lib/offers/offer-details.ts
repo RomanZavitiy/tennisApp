@@ -107,6 +107,10 @@ export async function getOfferDetails(id: string, viewerId: string | null) {
       ntrpMax: true,
       surface: true,
       courtStatus: true,
+      // Booking hand-off (2026-12-03): who is booking and what they noted.
+      courtBookerId: true,
+      courtDetails: true,
+      courtBooker: { select: { id: true, name: true } },
       comment: true,
       club: {
         select: {
@@ -202,10 +206,17 @@ export async function getOfferDetails(id: string, viewerId: string | null) {
         )?.gender === required
       : true;
 
-  const { _count, author, bookings, ...details } = offer;
+  // The court question is for the game's own players: who is booking and
+  // which court they got stay off the page for everyone else.
+  const isParticipant = isAuthor || viewerJoin?.status === "ACCEPTED";
+  const { _count, author, bookings, courtBooker, courtDetails, ...details } =
+    offer;
   return {
     offer: {
       ...details,
+      courtBookerId: isParticipant ? details.courtBookerId : null,
+      courtBooker: isParticipant ? courtBooker : null,
+      courtDetails: isParticipant ? courtDetails : null,
       author: toOfferPlayer(author),
       // .at(), not [0]: its return type stays T | undefined even without
       // noUncheckedIndexedAccess, so activeBooking keeps its real null case
@@ -213,7 +224,9 @@ export async function getOfferDetails(id: string, viewerId: string | null) {
       activeBooking: bookings.at(0) ?? null,
     },
     spotsLeft: Math.max(0, playersNeeded(offer) - _count.joins),
+    acceptedCount: _count.joins,
     isAuthor,
+    isParticipant,
     viewerJoin,
     viewerInvite,
     viewerWaitlistPosition,

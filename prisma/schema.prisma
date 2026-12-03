@@ -153,7 +153,9 @@ model User {
   consentedAt    DateTime? @map("consented_at") @db.Timestamptz
   consentVersion String?   @map("consent_version") @db.VarChar(20)
 
-  offers                  SparringOffer[]
+  offers                  SparringOffer[]    @relation("OfferAuthor")
+  /// Games where this player said "I'll book the court" (booking hand-off).
+  courtsToBook            SparringOffer[]    @relation("OfferCourtBooker")
   joins                   OfferJoin[]
   /// Offers this player hid from their own feed (slice N).
   offerDismissals         OfferDismissal[]
@@ -516,7 +518,7 @@ model SparringOffer {
 
   /// Deleting a user deletes their offers.
   authorId String @map("author_id") @db.Uuid
-  author   User   @relation(fields: [authorId], references: [id], onDelete: Cascade)
+  author   User   @relation("OfferAuthor", fields: [authorId], references: [id], onDelete: Cascade)
 
   /// Optional: an offer can name only a district. A club that still has
   /// offers can't be deleted — removing a club must be a deliberate step.
@@ -565,6 +567,15 @@ model SparringOffer {
   /// Whether the court is already booked (task 3.22). Default: the author
   /// books once a sparring partner is confirmed.
   courtStatus     CourtStatus     @default(WILL_BOOK) @map("court_status")
+  /// Booking hand-off: the player (author or an accepted one) who said
+  /// "I'll book the court" on a club with an external booking system.
+  /// Null: nobody has — and with courtStatus WILL_BOOK the author is the
+  /// one booking (lib/offers/court-booker.ts). Cleared if they leave the app.
+  courtBookerId   String?         @map("court_booker_id") @db.Uuid
+  courtBooker     User?           @relation("OfferCourtBooker", fields: [courtBookerId], references: [id], onDelete: SetNull)
+  /// What the booker wrote when marking the court booked ("Kort 3, hala").
+  /// Shown to the game's players only.
+  courtDetails    String?         @map("court_details") @db.VarChar(80)
 
   // Reminder pushes (task 5.10/5.16, hourly cron): each sent at most once,
   // so an hourly run that catches an offer two hours in a row doesn't
@@ -594,6 +605,7 @@ model SparringOffer {
 
   @@index([authorId])
   @@index([clubId])
+  @@index([courtBookerId])
   /// The feed's main query: open offers by start time (3.6).
   @@index([status, startsAt])
   @@map("sparring_offers")

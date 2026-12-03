@@ -29,7 +29,6 @@ import {
   type JoinAction,
   type JoinChangeRefusal,
 } from "@/lib/offers/join-transitions";
-import { markOfferCourtBooked } from "@/lib/offers/mark-court-booked";
 import { promoteNextWaitlistEntry } from "@/lib/offers/promote-waitlist";
 import { checkRateLimit } from "@/lib/rate-limit/check-rate-limit";
 import {
@@ -473,39 +472,5 @@ export async function cancelOffer(offerId: unknown): Promise<JoinChangeResult> {
   }
   revalidatePath(`/offers/${id.data}`);
   revalidatePath("/offers");
-  return { ok: true };
-}
-
-/**
- * The author marks the court as booked (task 2.13), after clicking through
- * to the club's booking link or phone number. One click sets courtStatus and
- * tells every player with a live request or place, the same welcome note
- * (requestToJoin) and result notices (result-actions.ts) already do.
- */
-export async function markCourtBooked(
-  offerId: unknown,
-): Promise<JoinChangeResult> {
-  const author = await requireOnboardedUser();
-  const tErrors = await getTranslations("Errors");
-
-  const id = z.uuid().safeParse(offerId);
-  if (!id.success) {
-    return { ok: false, message: tErrors("offerNotFound") };
-  }
-
-  const offer = await db.sparringOffer.findFirst({
-    where: { id: id.data, authorId: author.id },
-    select: { courtStatus: true },
-  });
-  if (!offer) {
-    return { ok: false, message: tErrors("offerNotFound") };
-  }
-  if (offer.courtStatus === "BOOKED") {
-    return { ok: true };
-  }
-
-  await markOfferCourtBooked(id.data, author.id);
-
-  revalidatePath(`/offers/${id.data}`);
   return { ok: true };
 }
