@@ -5,8 +5,8 @@
 // values doesn't need a new consent version — they're contact details, not
 // terms.
 export const LEGAL_OPERATOR = {
-  name: "[IMIĘ I NAZWISKO / NAZWA FIRMY]",
-  address: "[ADRES DO DORĘCZEŃ]",
+  name: "Roman Zavitiy",
+  address: "ul. Stelmachów 58K, 31-341 Kraków",
   contactEmail: "spinbuddy.app@gmail.com",
   siteUrl: "https://spinbuddy.pl",
 } as const;
