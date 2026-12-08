@@ -1160,16 +1160,254 @@
     "label": "Loading…"
   },
   "TermsPage": {
-    "title": "Terms",
-    "draftNotice": "Draft — pending legal review. This page is a placeholder until the final text is ready.",
-    "revisedOn": "Draft dated {date}",
-    "placeholder": "The Terms of Service will describe who runs SpinBuddy, what the service offers, account rules, acceptable use, and liability. Real text will replace this paragraph before the app accepts outside users."
+    "title": "Terms of Service",
+    "revisedOn": "Effective from {date}",
+    "sections": {
+      "general": {
+        "title": "1. General",
+        "body": [
+          "SpinBuddy, available at {siteUrl} (the “Service”), is run by {operatorName}, {operatorAddress} (the “Operator”, “we”). Contact: {contactEmail}.",
+          "These Terms are the terms of service required by art. 8 of the Polish Act of 18 July 2002 on providing services by electronic means. They set out how the Service may be used and the rights and obligations of users and the Operator.",
+          "The Service is free of charge.",
+          "How we process personal data is described in the Privacy Policy."
+        ]
+      },
+      "service": {
+        "title": "2. What SpinBuddy is",
+        "body": [
+          "The Service helps tennis and padel players in and around Kraków find someone to play with. In particular, it lets you:",
+          "• post game offers and request to join other players' offers,",
+          "• invite players, join a waitlist and say you're looking for a game on a given day,",
+          "• chat privately between an offer's author and a player who asked to join,",
+          "• record match results, see your ELO rating, reliability score and post-match feedback,",
+          "• browse clubs and courts and go to a club's own booking page,",
+          "• send court booking requests to partner clubs that accept them through the Service,",
+          "• receive in-app, push and email notifications.",
+          "The Operator does not organise matches, is not a party to agreements between users or between a user and a club, and does not handle payments."
+        ]
+      },
+      "requirements": {
+        "title": "3. Technical requirements and security",
+        "body": [
+          "To use the Service you need an internet-connected device, an up-to-date browser with JavaScript and cookies enabled, and an email address or a Google account. Push notifications need a browser that supports Web Push and your permission in the browser.",
+          "Using online services carries typical risks such as malware, phishing or someone taking over your email account. Access to your account is given by a link or code sent to your email, so keep your mailbox and device secure."
+        ]
+      },
+      "account": {
+        "title": "4. Your account",
+        "body": [
+          "The Service is only for people aged 18 or over.",
+          "You create an account by signing in with your email address (a link or one-time code) or a Google account, completing your profile and accepting these Terms and the Privacy Policy. On acceptance you enter into an agreement with the Operator for electronic services for an indefinite period.",
+          "One person may have one account. Give accurate information and don't impersonate anyone.",
+          "You declare your own playing level (NTRP, padel level). Rate yourself honestly — partner matching depends on it.",
+          "Don't share access to your account with anyone else."
+        ]
+      },
+      "matches": {
+        "title": "5. Matches between users",
+        "body": [
+          "Users arrange and play matches themselves and at their own risk. The Operator does not verify users' identity, playing level, health or behaviour.",
+          "Before playing, make sure your health allows it. We recommend personal accident insurance.",
+          "Players agree between themselves and with the club on booking a court, paying for it and splitting the cost.",
+          "Meet at clubs and in public places. If someone's behaviour worries you, report it (section 8).",
+          "If you can't make it, cancel as early as possible. Cancelling less than 12 hours before the start, or not showing up, lowers your reliability score."
+        ]
+      },
+      "clubs": {
+        "title": "6. Clubs and bookings",
+        "body": [
+          "Club information comes from public sources or from the clubs themselves and may be out of date. Booking links lead to the clubs' own websites, where their own terms apply.",
+          "At partner clubs you can send a court booking request through the Service. A booking exists only once the club confirms it. The agreement to use the court is between you and the club, and you pay the club directly. The Service does not take payments.",
+          "You can cancel a confirmed booking in the Service up to 12 hours before it starts. After that, you can only cancel directly with the club, on its terms."
+        ]
+      },
+      "results": {
+        "title": "7. Results, ratings and feedback",
+        "body": [
+          "One player submits a match result and the other side confirms or disputes it. A result nobody disputes within 72 hours is confirmed automatically. An administrator decides disputed results.",
+          "ELO ratings, reliability scores, badges and level hints are calculated automatically from data supplied by users. They are for information only, are not an official ranking of any sports federation and have no legal effect.",
+          "Entering false results or feedback is not allowed."
+        ]
+      },
+      "conduct": {
+        "title": "8. Rules of use and content",
+        "body": [
+          "In particular, you must not:",
+          "• post unlawful, offensive, harassing, discriminatory or sexual content,",
+          "• post spam, advertising or other commercial content,",
+          "• impersonate others or post other people's personal data without their consent,",
+          "• create fake offers, results or feedback,",
+          "• get around limits, use bots or interfere with how the Service works.",
+          "You are responsible for the content you post (offers, messages, profile photo, feedback). You grant the Operator a non-exclusive, free licence to display it in the Service to the extent needed to run it, for as long as the content is stored in the Service.",
+          "You can report any offer, message or player. You can also block another player — you then won't see or contact each other in the Service."
+        ]
+      },
+      "moderation": {
+        "title": "9. Moderation and account blocking",
+        "body": [
+          "The Operator may remove or hide content that breaks these Terms or the law, cancel an offer, annul a result or block an account.",
+          "An account is blocked automatically when three different people report it within 30 days. The block lasts until an administrator, who reviews every such case, decides.",
+          "You can appeal a block or content removal by writing to {contactEmail} within 14 days. We reply within 14 days."
+        ]
+      },
+      "liability": {
+        "title": "10. Liability",
+        "body": [
+          "We try to keep the Service running without interruption, but as a free service it may be temporarily unavailable, e.g. because of maintenance or a provider's outage.",
+          "The Operator is not responsible for users' behaviour or the content they post, for how matches go or what results from them (including injuries and damage), for services provided by clubs, or for club information being up to date.",
+          "This does not exclude the Operator's liability for damage caused intentionally, or any other liability that cannot be excluded towards a consumer under the law."
+        ]
+      },
+      "complaints": {
+        "title": "11. Complaints",
+        "body": [
+          "Send complaints about how the Service works to {contactEmail}. Describe the problem and give your account's email address. We reply within 14 days.",
+          "As a consumer you may also use out-of-court dispute resolution, e.g. help from a municipal or district consumer ombudsman (rzecznik konsumentów). More information is available on the website of the Polish Office of Competition and Consumer Protection (UOKiK)."
+        ]
+      },
+      "termination": {
+        "title": "12. Deleting your account and ending the agreement",
+        "body": [
+          "You can delete your account at any time (Profile → Delete my account). Deleting your account ends the agreement. As a consumer you can also withdraw from the agreement within 14 days of entering it without giving a reason — just delete your account or write to us.",
+          "The Operator may end the agreement with 14 days' notice for an important reason (e.g. the Service closing down), and with immediate effect if you seriously or repeatedly break these Terms.",
+          "What happens to your data after you delete your account is described in the Privacy Policy."
+        ]
+      },
+      "changes": {
+        "title": "13. Changes to these Terms",
+        "body": [
+          "We may change these Terms for an important reason, such as a change in the law, in the Service's features or in security requirements. We'll announce a change in the Service at least 14 days before it takes effect.",
+          "Once a change takes effect, we'll ask you to accept it the next time you use the Service. If you don't agree, you can delete your account."
+        ]
+      },
+      "final": {
+        "title": "14. Final provisions",
+        "body": [
+          "The agreement is governed by Polish law. This does not deprive a consumer of the protection given by the mandatory laws of the country where they normally live.",
+          "Disputes are resolved by the common courts with jurisdiction under general rules.",
+          "These Terms are available in Polish and English. If the versions differ, the Polish version prevails."
+        ]
+      }
+    }
   },
   "PrivacyPage": {
     "title": "Privacy Policy",
-    "draftNotice": "Draft — pending legal review. This page is a placeholder until the final text is ready.",
-    "revisedOn": "Draft dated {date}",
-    "placeholder": "The Privacy Policy will describe what personal data SpinBuddy collects, why, how long it's kept, and how to export or delete it. Real text will replace this paragraph before the app accepts outside users."
+    "revisedOn": "Effective from {date}",
+    "sections": {
+      "controller": {
+        "title": "1. Data controller",
+        "body": [
+          "The controller of your personal data is {operatorName}, {operatorAddress} (“we”). For anything about your data, write to {contactEmail}.",
+          "We have not appointed a data protection officer — it isn't required at the Service's scale."
+        ]
+      },
+      "data": {
+        "title": "2. What data we process",
+        "body": [
+          "• Account data: your email address; if you sign in with Google, also the name and email address Google provides.",
+          "• Profile: first name, gender, date of birth, district, declared playing level (NTRP, padel level and side), profile photo (optional), preferred days and times to play, whether you appear in player suggestions.",
+          "• Activity in the Service: offers, join requests, invitations, waitlist entries, “looking for a game” posts, chat messages, match results, ELO rating, reliability score, post-match feedback, favourite players, blocks, reports, club suggestions and court booking requests.",
+          "• Notifications: in-app notifications, your browser's push subscriptions, notification settings, language.",
+          "• Consent: the version and date of the Terms and Privacy Policy you accepted.",
+          "• Technical data: IP address and browser information in server logs, session cookies, counters that limit how often actions can be taken, clicks on club booking links.",
+          "• Usage statistics and errors: events about which features are used, linked only to a random account identifier (no name or email), and error reports with identifying data removed."
+        ]
+      },
+      "purposes": {
+        "title": "3. Purposes and legal bases",
+        "body": [
+          "• Running your account and providing the Service — partner matching, offers, chat, results, ratings, bookings, notifications (art. 6(1)(b) GDPR — performance of a contract).",
+          "• Security, preventing abuse, moderation and handling reports, action limits (art. 6(1)(f) GDPR — our legitimate interest).",
+          "• Usage statistics and error monitoring, to improve and fix the Service (art. 6(1)(f) GDPR).",
+          "• Establishing, pursuing or defending legal claims (art. 6(1)(f) GDPR).",
+          "• Handling your data requests and keeping a record of your acceptance of the Terms (art. 6(1)(c) GDPR — legal obligation).",
+          "• Push notifications — we only send them if you turn them on in your browser; you can turn them off any time in your profile or browser.",
+          "Providing data is voluntary, but without an email address and profile data (other than a photo) we can't create your account or match you with partners."
+        ]
+      },
+      "visibility": {
+        "title": "4. What others can see",
+        "body": [
+          "• Your public player profile, visible even to signed-out visitors: first name, age (not your date of birth), district, photo, level, ELO rating, reliability score, badges and match history.",
+          "• Game offers, with the author's first name, are public (except private offers).",
+          "• Chat messages are visible only to the people in the chat. An administrator can see a message that has been reported.",
+          "• Staff at a partner club see your name on a booking request at that club.",
+          "• Your email address and date of birth are never shown to other users."
+        ]
+      },
+      "recipients": {
+        "title": "5. Who we share data with",
+        "body": [
+          "We use providers that process data on our behalf under data processing agreements:",
+          "• Supabase — database, sign-in and photo storage (servers in Ireland, EU),",
+          "• Vercel — application hosting,",
+          "• Resend — sending emails (EU region),",
+          "• PostHog — usage statistics (servers in the EU),",
+          "• Sentry — error monitoring (servers in the EU).",
+          "Data also reaches parties that act as separate controllers:",
+          "• Google — if you sign in with a Google account,",
+          "• your browser's push service (e.g. Google, Apple, Mozilla) — delivers push notifications,",
+          "• the OpenStreetMap Foundation — your browser loads club map tiles from it, which shares your IP address.",
+          "Public authorities may also receive data where the law requires it."
+        ]
+      },
+      "transfers": {
+        "title": "6. Transfers outside the EEA",
+        "body": [
+          "Some providers (Vercel, Resend, Sentry, Google) are US companies, and data may also be processed in the US. Such transfers rely on the European Commission's adequacy decision (EU-US Data Privacy Framework) or standard contractual clauses. The OpenStreetMap Foundation is based in the United Kingdom, which is covered by an adequacy decision."
+        ]
+      },
+      "retention": {
+        "title": "7. How long we keep data",
+        "body": [
+          "• Account and profile data — for as long as you have an account.",
+          "• When you delete your account we immediately remove your name, email address, date of birth and photo, and your sign-in account. Your messages are replaced with “[deleted]”, and your open offers and join requests are cancelled.",
+          "• Confirmed match results and rating changes are kept without your name, so your opponents' ratings stay correct.",
+          "• Database backups — up to 30 days.",
+          "• Usage statistics — up to 12 months; error reports — up to 90 days; server logs — a few days.",
+          "• Data needed to defend legal claims — until the limitation period ends."
+        ]
+      },
+      "rights": {
+        "title": "8. Your rights",
+        "body": [
+          "You have the right to access your data, have it corrected or erased, restrict its processing, receive it in a portable format, and object to processing based on our legitimate interest.",
+          "You can do some of this yourself in the Service: download your data (Profile → Download my data), edit your profile (Profile → Edit profile) and delete your account (Profile → Delete my account). For anything else write to {contactEmail} — we'll reply within one month.",
+          "You also have the right to complain to the Polish data protection authority, the President of the Personal Data Protection Office (Prezes UODO, ul. Stawki 2, 00-193 Warszawa)."
+        ]
+      },
+      "cookies": {
+        "title": "9. Cookies and browser storage",
+        "body": [
+          "We only use cookies and browser storage (localStorage) that the Service needs to work: keeping you signed in, remembering your language, chosen sport and theme, and the state of push notifications. We don't use advertising or analytics cookies — statistics are collected on the server, without cookies.",
+          "You can delete or block cookies in your browser settings, but without them you won't be able to sign in."
+        ]
+      },
+      "automation": {
+        "title": "10. Automated calculations",
+        "body": [
+          "The Service automatically calculates ELO ratings, reliability scores and badges, and picks suggested players and offers by level, district and reliability. An account reported by three different people within 30 days is temporarily blocked, and an administrator reviews every such block. We don't make decisions with legal effects on you solely by automated means."
+        ]
+      },
+      "security": {
+        "title": "11. Security",
+        "body": [
+          "Connections to the Service are encrypted (HTTPS), sign-in works without passwords, and access to data in the database is limited by permission rules. Names and email addresses don't go into statistics or error reports. If there's a personal data breach, we'll notify the President of UODO within 72 hours, and you where required."
+        ]
+      },
+      "age": {
+        "title": "12. Age",
+        "body": [
+          "The Service is only for adults (18+). If we learn that an account was created by a minor, we'll delete it."
+        ]
+      },
+      "changes": {
+        "title": "13. Changes to this Policy",
+        "body": [
+          "We'll announce significant changes in the Service and ask you to review the new version the next time you visit. This Policy is available in Polish and English; if the versions differ, the Polish version prevails."
+        ]
+      }
+    }
   },
   "InviteRefusal": {
     "NOT_AUTHOR": "You can't invite players into this offer.",
