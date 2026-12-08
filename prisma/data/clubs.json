@@ -13,7 +13,7 @@
     "priceInfo": "Hala: ok. 120 zł/h (wg playmore.pl, do weryfikacji). MultiSport akceptowany. Padel (2 korty: 1 w hali, 1 zewnętrzny), zima 1.10.2026–30.04.2027: hala pn–pt 7–14 135 zł/h, 14–23 150 zł/h, sob–nd 140 zł/h; zewnętrzny 100 zł/h.",
     "phone": "+48 534 705 530",
     "websiteUrl": "https://famesport.pl/",
-    "bookingUrl": "https://www.twojtenis.pl/pl/kluby/fame_sport_club/courts_list.html",
+    "bookingUrl": "https://app.tenis4u.pl/court/104",
     "verifiedAt": "2026-10-09",
     "source": "https://www.hobbyliga.pl/obiekty-sportowe/krakow/fame-sport-club",
     "todo": ["surfaces", "priceInfo"]
@@ -31,7 +31,7 @@
     "priceInfo": "Hala pn–pt: 7–11 65 zł/h, 11–15 55 zł/h, 15–22:30 65 zł/h. Wynajem sprzętu w cenie kortu.",
     "phone": "+48 530 405 259",
     "websiteUrl": "https://sportklubkryspinow.pl/",
-    "bookingUrl": "https://mobile.twojtenis.pl/pl/kluby/sport_klub_kryspinow.html",
+    "bookingUrl": "https://app.twojtenis.pl/#/clubs/143a79c9-56d6-4c09-b84d-3d992aa690b5?tab=bookings",
     "verifiedAt": "2026-10-09",
     "source": "https://eventykryspinow.pl/pl/korty-tenisowe",
     "todo": ["indoor", "priceInfo"]
@@ -67,7 +67,7 @@
     "priceInfo": "Kort otwarty: 45–59 zł/h. Hala: ok. 49–65 zł/h (wg hobbyliga.pl, do weryfikacji).",
     "phone": "+48 12 425 29 98",
     "websiteUrl": "https://nabloniach.com/",
-    "bookingUrl": "https://mobile.twojtenis.pl/pl/kluby/klub_tenisowy_blonia_krakow/prices.html",
+    "bookingUrl": "https://app.twojtenis.pl/#/clubs/02844bcf-8cb1-4db7-827c-676a45be453f?tab=bookings",
     "verifiedAt": "2026-10-09",
     "source": "https://znajdzkorty.pl/en/krakow/kt-blonia-krakow",
     "todo": ["priceInfo"]
@@ -85,7 +85,7 @@
     "priceInfo": "Zima (balon): 85–120 zł/h. Lato: ok. 39–55 zł/h.",
     "phone": "+48 500 210 614",
     "websiteUrl": "https://www.nabloniach.com/korty-na-dabiu",
-    "bookingUrl": "https://mobile.twojtenis.pl/pl/kluby/korty_dabskie.html",
+    "bookingUrl": "https://app.twojtenis.pl/#/clubs/7947c906-c2ca-4c77-b787-818058484b54?tab=bookings",
     "verifiedAt": "2026-10-09",
     "source": "https://mobile.twojtenis.pl/pl/kluby/korty_dabskie/prices.html",
     "todo": []
@@ -121,7 +121,7 @@
     "priceInfo": "Zima (hala pneumatyczna): pn–pt do 15:00 89 zł/h, pn–pt po 15:00 i sob 109 zł/h, nd 89 zł/h.",
     "phone": "+48 796 760 567",
     "websiteUrl": "https://forehand-krakow.pl/",
-    "bookingUrl": "https://www.twojtenis.pl/pl/kluby/forehand_krakowska_szkola_tenisa/info.html",
+    "bookingUrl": "https://app.twojtenis.pl/#/clubs/b992cf9b-e798-4a97-8593-345b4a92dc7d?tab=bookings",
     "verifiedAt": "2026-10-09",
     "source": "https://forehand-krakow.pl/korty-tenisowe/",
     "todo": []
