@@ -189,7 +189,7 @@
 | `/admin` → `/admin/reports`, `/admin/results`, `/admin/club-submissions` | 🛡 | Черги адміна |
 | `/install` | 🌐 | Як встановити PWA |
 | `/unsubscribe` | 🌐 | Відписка від email за токеном |
-| `/terms`, `/privacy` | 🌐 | Умови / політика (поки чернетки) |
+| `/terms`, `/privacy` | 🌐 | Regulamin / Polityka prywatności (EN+PL, `messages/*`, дані оператора — `lib/legal/operator.ts`) |
 | `/account-deleted` | 🌐 | Після видалення акаунта |
 
 `/admin` і `/club/[clubId]` навмисно в публічному списку proxy: і гість, і «не адмін»

@@ -1161,15 +1161,253 @@
   },
   "TermsPage": {
     "title": "Regulamin",
-    "draftNotice": "Wersja robocza — czeka na przegląd prawny. Ta strona jest zastępnikiem do czasu gotowości ostatecznego tekstu.",
-    "revisedOn": "Wersja robocza z {date}",
-    "placeholder": "Regulamin będzie opisywał, kto prowadzi SpinBuddy, co obejmuje usługa, zasady konta, dopuszczalne korzystanie i odpowiedzialność. Przed udostępnieniem aplikacji osobom z zewnątrz ten akapit zastąpi prawdziwy tekst."
+    "revisedOn": "Obowiązuje od {date}",
+    "sections": {
+      "general": {
+        "title": "1. Postanowienia ogólne",
+        "body": [
+          "Serwis SpinBuddy, dostępny pod adresem {siteUrl} („Serwis”), prowadzi {operatorName}, {operatorAddress} („Operator”, „my”). Kontakt: {contactEmail}.",
+          "Ten dokument jest regulaminem, o którym mowa w art. 8 ustawy z dnia 18 lipca 2002 r. o świadczeniu usług drogą elektroniczną. Określa zasady korzystania z Serwisu oraz prawa i obowiązki Użytkowników i Operatora.",
+          "Korzystanie z Serwisu jest bezpłatne.",
+          "Zasady przetwarzania danych osobowych opisuje Polityka prywatności."
+        ]
+      },
+      "service": {
+        "title": "2. Czym jest SpinBuddy",
+        "body": [
+          "Serwis pomaga graczom tenisa i padla w Krakowie i okolicach znaleźć partnera do gry. Umożliwia w szczególności:",
+          "• publikowanie ofert gry i zgłaszanie się do ofert innych graczy,",
+          "• zapraszanie graczy, zapisywanie się na listę rezerwową i ogłaszanie, że szukasz gry w danym dniu,",
+          "• prywatny czat między autorem oferty a graczem, który się do niej zgłosił,",
+          "• zapisywanie wyników meczów, ranking ELO, wskaźnik niezawodności i opinie po meczu,",
+          "• przeglądanie katalogu klubów i kortów oraz przejście do rezerwacji na stronie klubu,",
+          "• wysyłanie próśb o rezerwację kortu w klubach partnerskich, które przyjmują je przez Serwis,",
+          "• powiadomienia w Serwisie, powiadomienia push i e-mail.",
+          "Operator nie organizuje meczów, nie jest stroną umów między Użytkownikami ani między Użytkownikiem a klubem i nie pośredniczy w płatnościach."
+        ]
+      },
+      "requirements": {
+        "title": "3. Wymagania techniczne i bezpieczeństwo",
+        "body": [
+          "Do korzystania z Serwisu potrzebujesz urządzenia z dostępem do internetu, aktualnej przeglądarki z włączonym JavaScriptem i plikami cookies oraz adresu e-mail lub konta Google. Powiadomienia push wymagają przeglądarki obsługującej Web Push i Twojej zgody w przeglądarce.",
+          "Korzystanie z usług przez internet wiąże się z typowymi zagrożeniami, takimi jak złośliwe oprogramowanie, phishing czy przejęcie dostępu do skrzynki e-mail. Dostęp do konta daje link lub kod wysłany na Twój e-mail, dlatego dbaj o bezpieczeństwo swojej poczty i urządzenia."
+        ]
+      },
+      "account": {
+        "title": "4. Konto",
+        "body": [
+          "Z Serwisu mogą korzystać wyłącznie osoby, które ukończyły 18 lat.",
+          "Konto zakładasz, logując się adresem e-mail (link lub jednorazowy kod) albo kontem Google, a następnie uzupełniając profil i akceptując Regulamin oraz Politykę prywatności. Z chwilą akceptacji zawierasz z Operatorem umowę o świadczenie usług drogą elektroniczną na czas nieokreślony.",
+          "Jedna osoba może mieć jedno konto. Podawaj prawdziwe dane i nie podszywaj się pod inne osoby.",
+          "Poziom gry (NTRP, poziom padla) deklarujesz sam. Oceniaj go uczciwie, bo od niego zależy dobór partnerów.",
+          "Nie udostępniaj dostępu do swojego konta innym osobom."
+        ]
+      },
+      "matches": {
+        "title": "5. Mecze między Użytkownikami",
+        "body": [
+          "Mecze umawiają i rozgrywają Użytkownicy samodzielnie i na własną odpowiedzialność. Operator nie weryfikuje tożsamości, poziomu gry, stanu zdrowia ani zachowania Użytkowników.",
+          "Przed grą upewnij się, że Twój stan zdrowia na to pozwala. Zalecamy ubezpieczenie od następstw nieszczęśliwych wypadków (NNW).",
+          "Rezerwację kortu, opłatę za nią i podział kosztów gracze ustalają między sobą i z klubem.",
+          "Umawiaj się w klubach i miejscach publicznych. Jeśli czyjeś zachowanie Cię niepokoi, zgłoś je (pkt 8).",
+          "Jeśli nie możesz przyjść, odwołaj udział jak najwcześniej. Odwołanie później niż 12 godzin przed rozpoczęciem gry lub niestawienie się obniża Twój wskaźnik niezawodności."
+        ]
+      },
+      "clubs": {
+        "title": "6. Kluby i rezerwacje",
+        "body": [
+          "Dane klubów pochodzą z publicznie dostępnych źródeł lub od samych klubów i mogą być nieaktualne. Linki do rezerwacji prowadzą na strony klubów, gdzie obowiązują ich własne regulaminy.",
+          "W klubach partnerskich możesz wysłać przez Serwis prośbę o rezerwację kortu. Rezerwacja dochodzi do skutku dopiero po potwierdzeniu przez klub. Umowa o korzystanie z kortu łączy Cię z klubem, a opłatę uiszczasz bezpośrednio w klubie. Serwis nie przyjmuje płatności.",
+          "Potwierdzoną rezerwację możesz anulować w Serwisie najpóźniej 12 godzin przed jej rozpoczęciem. Później możesz to zrobić tylko bezpośrednio w klubie, na jego zasadach."
+        ]
+      },
+      "results": {
+        "title": "7. Wyniki, ranking i opinie",
+        "body": [
+          "Wynik meczu zgłasza jeden z graczy, a druga strona go potwierdza lub kwestionuje. Wynik, którego nikt nie zakwestionuje w ciągu 72 godzin, zostaje potwierdzony automatycznie. Sporny wynik rozstrzyga administrator.",
+          "Ranking ELO, wskaźnik niezawodności, odznaki i podpowiedzi dotyczące poziomu są wyliczane automatycznie na podstawie danych od Użytkowników. Mają charakter wyłącznie informacyjny, nie są oficjalnym rankingiem żadnego związku sportowego i nie wywołują skutków prawnych.",
+          "Zabronione jest wpisywanie fałszywych wyników i opinii."
+        ]
+      },
+      "conduct": {
+        "title": "8. Zasady korzystania i treści",
+        "body": [
+          "W Serwisie zabronione jest w szczególności:",
+          "• publikowanie treści bezprawnych, obraźliwych, nękających, dyskryminujących lub o charakterze seksualnym,",
+          "• spam, reklama i inne treści handlowe,",
+          "• podszywanie się pod inne osoby i publikowanie cudzych danych osobowych bez zgody,",
+          "• tworzenie fałszywych ofert, wyników lub opinii,",
+          "• obchodzenie limitów, korzystanie z automatów (botów) i ingerowanie w działanie Serwisu.",
+          "Odpowiadasz za treści, które publikujesz (oferty, wiadomości, zdjęcie profilowe, opinie). Udzielasz Operatorowi niewyłącznej, nieodpłatnej licencji na ich wyświetlanie w Serwisie w zakresie potrzebnym do jego działania, na czas, w którym te treści są w Serwisie przechowywane.",
+          "Każdą ofertę, wiadomość lub gracza możesz zgłosić. Możesz też zablokować innego gracza – wtedy nie będziecie się widzieć ani kontaktować w Serwisie."
+        ]
+      },
+      "moderation": {
+        "title": "9. Moderacja i blokada konta",
+        "body": [
+          "Operator może usunąć lub ukryć treść naruszającą Regulamin lub prawo, anulować ofertę, unieważnić wynik albo zablokować konto.",
+          "Konto jest automatycznie blokowane, gdy w ciągu 30 dni zgłoszą je trzy różne osoby. Taka blokada trwa do decyzji administratora, który sprawdza każdy taki przypadek.",
+          "Od decyzji o blokadzie lub usunięciu treści możesz się odwołać, pisząc na {contactEmail} w ciągu 14 dni. Odpowiadamy w ciągu 14 dni."
+        ]
+      },
+      "liability": {
+        "title": "10. Odpowiedzialność",
+        "body": [
+          "Staramy się, aby Serwis działał bez przerw, ale jako bezpłatna usługa może być czasowo niedostępny, np. z powodu prac technicznych lub awarii dostawców.",
+          "Operator nie odpowiada za zachowanie Użytkowników i publikowane przez nich treści, przebieg i skutki meczów (w tym kontuzje i szkody), usługi świadczone przez kluby ani za aktualność danych klubów.",
+          "Powyższe nie wyłącza odpowiedzialności Operatora za szkody wyrządzone umyślnie ani innej odpowiedzialności, której wobec konsumenta nie można wyłączyć zgodnie z prawem."
+        ]
+      },
+      "complaints": {
+        "title": "11. Reklamacje",
+        "body": [
+          "Reklamacje dotyczące działania Serwisu wysyłaj na {contactEmail}. Opisz problem i podaj adres e-mail konta. Odpowiadamy w ciągu 14 dni.",
+          "Jako konsument możesz też skorzystać z pozasądowych sposobów rozwiązywania sporów, np. z pomocy miejskiego lub powiatowego rzecznika konsumentów. Więcej informacji znajdziesz na stronie Urzędu Ochrony Konkurencji i Konsumentów."
+        ]
+      },
+      "termination": {
+        "title": "12. Usunięcie konta i rozwiązanie umowy",
+        "body": [
+          "W każdej chwili możesz usunąć konto (Profil → Usuń moje konto). Usunięcie konta rozwiązuje umowę. Jako konsument możesz też odstąpić od umowy w ciągu 14 dni od jej zawarcia bez podawania przyczyny – wystarczy usunąć konto lub do nas napisać.",
+          "Operator może rozwiązać umowę z zachowaniem 14-dniowego okresu wypowiedzenia z ważnych przyczyn (np. zakończenia działania Serwisu), a ze skutkiem natychmiastowym w razie rażącego lub powtarzającego się naruszenia Regulaminu.",
+          "Co dzieje się z Twoimi danymi po usunięciu konta, opisuje Polityka prywatności."
+        ]
+      },
+      "changes": {
+        "title": "13. Zmiany Regulaminu",
+        "body": [
+          "Możemy zmienić Regulamin z ważnych przyczyn, np. zmiany przepisów, funkcji Serwisu lub wymogów bezpieczeństwa. O zmianie poinformujemy w Serwisie co najmniej 14 dni przed jej wejściem w życie.",
+          "Po wejściu zmian w życie poprosimy Cię o ich akceptację przy kolejnym wejściu do Serwisu. Jeśli się nie zgadzasz, możesz usunąć konto."
+        ]
+      },
+      "final": {
+        "title": "14. Postanowienia końcowe",
+        "body": [
+          "Do umowy stosuje się prawo polskie. Nie pozbawia to konsumenta ochrony, którą zapewniają mu bezwzględnie obowiązujące przepisy państwa jego zwykłego pobytu.",
+          "Spory rozstrzygają sądy powszechne właściwe według przepisów ogólnych.",
+          "Regulamin jest dostępny po polsku i angielsku. W razie rozbieżności rozstrzyga wersja polska."
+        ]
+      }
+    }
   },
   "PrivacyPage": {
     "title": "Polityka prywatności",
-    "draftNotice": "Wersja robocza — czeka na przegląd prawny. Ta strona jest zastępnikiem do czasu gotowości ostatecznego tekstu.",
-    "revisedOn": "Wersja robocza z {date}",
-    "placeholder": "Polityka prywatności będzie opisywać, jakie dane osobowe zbiera SpinBuddy, dlaczego, jak długo są przechowywane i jak je wyeksportować lub usunąć. Przed udostępnieniem aplikacji osobom z zewnątrz ten akapit zastąpi prawdziwy tekst."
+    "revisedOn": "Obowiązuje od {date}",
+    "sections": {
+      "controller": {
+        "title": "1. Administrator danych",
+        "body": [
+          "Administratorem Twoich danych osobowych jest {operatorName}, {operatorAddress} („my”). We wszystkich sprawach dotyczących danych pisz na {contactEmail}.",
+          "Nie powołaliśmy inspektora ochrony danych – przy skali Serwisu nie jest to wymagane."
+        ]
+      },
+      "data": {
+        "title": "2. Jakie dane przetwarzamy",
+        "body": [
+          "• Dane konta: adres e-mail; przy logowaniu przez Google także imię i adres e-mail przekazane przez Google.",
+          "• Profil: imię, płeć, data urodzenia, dzielnica, deklarowany poziom gry (NTRP, poziom i strona w padlu), zdjęcie profilowe (opcjonalnie), preferowane dni i godziny gry, ustawienie widoczności w podpowiedziach graczy.",
+          "• Aktywność w Serwisie: oferty, zgłoszenia, zaproszenia, lista rezerwowa, ogłoszenia „szukam gry”, wiadomości na czacie, wyniki meczów, ranking ELO, wskaźnik niezawodności, opinie po meczach, ulubieni gracze, blokady, zgłoszenia naruszeń, propozycje klubów i prośby o rezerwację kortu.",
+          "• Powiadomienia: powiadomienia w Serwisie, subskrypcje push Twojej przeglądarki, ustawienia powiadomień, język.",
+          "• Zgoda: wersja i data zaakceptowanego Regulaminu i Polityki prywatności.",
+          "• Dane techniczne: adres IP i informacje o przeglądarce w logach serwera, pliki cookies sesji, liczniki ograniczające liczbę działań, kliknięcia w linki do rezerwacji w klubach.",
+          "• Statystyki i błędy: zdarzenia o korzystaniu z funkcji, powiązane tylko z losowym identyfikatorem konta (bez imienia i e-maila), oraz raporty błędów, z których usuwamy dane identyfikujące."
+        ]
+      },
+      "purposes": {
+        "title": "3. Cele i podstawy prawne",
+        "body": [
+          "• Prowadzenie konta i świadczenie usług Serwisu – dobór partnerów, oferty, czat, wyniki, ranking, rezerwacje, powiadomienia (art. 6 ust. 1 lit. b RODO – wykonanie umowy).",
+          "• Bezpieczeństwo, zapobieganie nadużyciom, moderacja i obsługa zgłoszeń, limity działań (art. 6 ust. 1 lit. f RODO – nasz prawnie uzasadniony interes).",
+          "• Statystyki korzystania i monitorowanie błędów, żeby rozwijać i naprawiać Serwis (art. 6 ust. 1 lit. f RODO).",
+          "• Ustalenie, dochodzenie lub obrona roszczeń (art. 6 ust. 1 lit. f RODO).",
+          "• Obsługa Twoich żądań dotyczących danych i przechowywanie potwierdzenia zgody na Regulamin (art. 6 ust. 1 lit. c RODO – obowiązek prawny).",
+          "• Powiadomienia push – wysyłamy je tylko, gdy włączysz je w przeglądarce; możesz je w każdej chwili wyłączyć w profilu lub w przeglądarce.",
+          "Podanie danych jest dobrowolne, ale bez adresu e-mail i danych profilu (poza zdjęciem) nie możemy założyć konta i dobierać partnerów do gry."
+        ]
+      },
+      "visibility": {
+        "title": "4. Co widzą inni",
+        "body": [
+          "• Publiczny profil gracza, dostępny także bez logowania: imię, wiek (bez daty urodzenia), dzielnica, zdjęcie, poziom, ranking ELO, wskaźnik niezawodności, odznaki i historia meczów.",
+          "• Oferty gry, wraz z imieniem autora, są widoczne publicznie (poza ofertami prywatnymi).",
+          "• Wiadomości na czacie widzą tylko jego uczestnicy. Administrator może zobaczyć wiadomość, która została zgłoszona.",
+          "• Personel klubu partnerskiego widzi Twoje imię przy prośbie o rezerwację w tym klubie.",
+          "• Adres e-mail i data urodzenia nie są pokazywane innym Użytkownikom."
+        ]
+      },
+      "recipients": {
+        "title": "5. Komu powierzamy dane",
+        "body": [
+          "Korzystamy z dostawców, którzy przetwarzają dane w naszym imieniu, na podstawie umów powierzenia:",
+          "• Supabase – baza danych, logowanie i przechowywanie zdjęć (serwery w Irlandii, UE),",
+          "• Vercel – hosting aplikacji,",
+          "• Resend – wysyłka e-maili (region UE),",
+          "• PostHog – statystyki korzystania (serwery w UE),",
+          "• Sentry – monitorowanie błędów (serwery w UE).",
+          "Ponadto dane trafiają do podmiotów, które działają jako odrębni administratorzy:",
+          "• Google – jeśli logujesz się kontem Google,",
+          "• dostawcy usług push Twojej przeglądarki (np. Google, Apple, Mozilla) – dostarczają powiadomienia push,",
+          "• OpenStreetMap Foundation – Twoja przeglądarka pobiera od niej fragmenty mapy klubów, przekazując adres IP.",
+          "Dane mogą też otrzymać organy publiczne, jeśli wymaga tego prawo."
+        ]
+      },
+      "transfers": {
+        "title": "6. Przekazywanie danych poza EOG",
+        "body": [
+          "Część dostawców (Vercel, Resend, Sentry, Google) to firmy z USA, a dane mogą być przetwarzane także w USA. Przekazanie odbywa się na podstawie decyzji Komisji Europejskiej o odpowiednim poziomie ochrony (EU-US Data Privacy Framework) lub standardowych klauzul umownych. OpenStreetMap Foundation działa w Wielkiej Brytanii, wobec której obowiązuje decyzja o odpowiednim poziomie ochrony."
+        ]
+      },
+      "retention": {
+        "title": "7. Jak długo przechowujemy dane",
+        "body": [
+          "• Dane konta i profilu – dopóki masz konto.",
+          "• Po usunięciu konta od razu usuwamy imię, adres e-mail, datę urodzenia i zdjęcie, a także konto logowania. Treść Twoich wiadomości zastępujemy oznaczeniem „[deleted]”, a otwarte oferty i zgłoszenia anulujemy.",
+          "• Potwierdzone wyniki meczów i zmiany rankingu zostają bez Twojego imienia, żeby rankingi Twoich przeciwników pozostały poprawne.",
+          "• Kopie zapasowe bazy – do 30 dni.",
+          "• Statystyki korzystania – do 12 miesięcy; raporty błędów – do 90 dni; logi serwera – kilka dni.",
+          "• Dane potrzebne do obrony roszczeń – do upływu terminów przedawnienia."
+        ]
+      },
+      "rights": {
+        "title": "8. Twoje prawa",
+        "body": [
+          "Masz prawo do dostępu do swoich danych, ich sprostowania, usunięcia, ograniczenia przetwarzania, przenoszenia oraz do sprzeciwu wobec przetwarzania opartego na naszym prawnie uzasadnionym interesie.",
+          "Część z nich zrealizujesz sam w Serwisie: pobranie danych (Profil → Pobierz moje dane), edycja profilu (Profil → Edytuj profil) i usunięcie konta (Profil → Usuń moje konto). W pozostałych sprawach napisz na {contactEmail} – odpowiemy w ciągu miesiąca.",
+          "Masz też prawo wnieść skargę do Prezesa Urzędu Ochrony Danych Osobowych (ul. Stawki 2, 00-193 Warszawa)."
+        ]
+      },
+      "cookies": {
+        "title": "9. Pliki cookies i pamięć przeglądarki",
+        "body": [
+          "Używamy wyłącznie plików cookies i pamięci przeglądarki (localStorage) niezbędnych do działania Serwisu: utrzymania sesji logowania, zapamiętania języka, wybranego sportu i motywu oraz stanu powiadomień push. Nie używamy cookies reklamowych ani analitycznych – statystyki zbieramy po stronie serwera, bez cookies.",
+          "Możesz usunąć lub zablokować cookies w ustawieniach przeglądarki, ale bez nich nie będziesz mógł się zalogować."
+        ]
+      },
+      "automation": {
+        "title": "10. Zautomatyzowane wyliczenia",
+        "body": [
+          "Serwis automatycznie wylicza ranking ELO, wskaźnik niezawodności i odznaki oraz dobiera podpowiedzi graczy i ofert według poziomu, dzielnicy i niezawodności. Konto zgłoszone przez trzy różne osoby w ciągu 30 dni jest tymczasowo blokowane, a każdą taką blokadę sprawdza administrator. Nie podejmujemy decyzji wywołujących wobec Ciebie skutki prawne wyłącznie w sposób zautomatyzowany."
+        ]
+      },
+      "security": {
+        "title": "11. Bezpieczeństwo",
+        "body": [
+          "Połączenie z Serwisem jest szyfrowane (HTTPS), logowanie odbywa się bez haseł, a dostęp do danych w bazie ograniczają reguły uprawnień. Do statystyk i raportów błędów nie trafiają imiona ani adresy e-mail. O naruszeniu ochrony danych powiadomimy Prezesa UODO w ciągu 72 godzin, a Ciebie – jeśli będzie to wymagane."
+        ]
+      },
+      "age": {
+        "title": "12. Wiek",
+        "body": [
+          "Serwis jest przeznaczony wyłącznie dla osób pełnoletnich (18+). Jeśli dowiemy się, że konto założyła osoba niepełnoletnia, usuniemy je."
+        ]
+      },
+      "changes": {
+        "title": "13. Zmiany Polityki prywatności",
+        "body": [
+          "O istotnych zmianach poinformujemy w Serwisie, a przy kolejnym wejściu poprosimy o zapoznanie się z nową wersją. Polityka jest dostępna po polsku i angielsku; w razie rozbieżności rozstrzyga wersja polska."
+        ]
+      }
+    }
   },
   "InviteRefusal": {
     "NOT_AUTHOR": "Nie możesz zapraszać do tej oferty.",
