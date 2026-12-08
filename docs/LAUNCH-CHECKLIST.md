@@ -6,13 +6,15 @@
 
 ## 1. Домен і листи (5.13 → 1.19)
 
-1. Купити/підключити домен (якщо ще немає).
-2. Додати домен у Resend (dashboard.resend.com → Domains → Add Domain), додати DNS-записи
-   (SPF/DKIM/DMARC), які Resend покаже, у DNS-провайдера домену.
+1. ✅ Домен `spinbuddy.pl` (home.pl, до 7.12.2027; продовження 221 zł — до листопада 2027
+   перенести до дешевшого реєстратора з kodem AuthInfo). DNS у home.pl: A `@` і CNAME `www` на
+   Vercel (`www` → 308 на `spinbuddy.pl`).
+2. ✅ Домен у Resend (регіон EU), DNS-записи DKIM/SPF/DMARC додані в home.pl.
 3. Дочекатись статусу «Verified» у Resend (може зайняти до кількох годин — DNS-пропагація).
-4. У `lib/email/send.ts` замінити `FROM_ADDRESS = "MatchFinder Kraków <onboarding@resend.dev>"`
-   на адресу з верифікованого домену (напр. `no-reply@твійдомен.pl`) — окремий маленький PR,
-   не ця сесія, бо домену ще нема.
+   Потім Resend → API Keys → ключ «Sending access» → Vercel (Preview **і** Production) →
+   `RESEND_API_KEY`, і Redeploy.
+4. ✅ `FROM_ADDRESS` у `lib/email/send.ts` = `SpinBuddy <no-reply@spinbuddy.pl>`. Поки домен
+   не «Verified», Resend відхилятиме листи з цієї адреси — тому мержити після кроку 3.
 5. Supabase Dashboard → Authentication → Settings → SMTP Settings: увімкнути "Custom SMTP",
    заповнити хостом/портом/ключем Resend (Resend → SMTP, окремий API-ключ з правами send-only).
    Це замінює листи Supabase (magic link тощо) на відправку через Resend з верифікованого
