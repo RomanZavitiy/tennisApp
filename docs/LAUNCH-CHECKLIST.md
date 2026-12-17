@@ -4,18 +4,19 @@
 ручні команди). Відмічай пункти по ходу; кожен має «Як перевірити». Контекст і рішення —
 `.agents/decisions.md`; що ще відкрите загалом — `docs/ROADMAP.md`.
 
+Поточний стан (що зроблено, що лишилось, витрати) — локально в `docs/private/launch-status.md`,
+поза git: репозиторій публічний.
+
 ## 1. Домен і листи (5.13 → 1.19)
 
 1. ✅ Домен `spinbuddy.pl` (home.pl, до 7.12.2027; продовження 221 zł — до листопада 2027
    перенести до дешевшого реєстратора з kodem AuthInfo). DNS у home.pl: A `@` і CNAME `www` на
    Vercel (`www` → 308 на `spinbuddy.pl`).
 2. ✅ Домен у Resend (регіон EU), DNS-записи DKIM/SPF/DMARC додані в home.pl.
-3. Дочекатись статусу «Verified» у Resend (може зайняти до кількох годин — DNS-пропагація).
-   Потім Resend → API Keys → ключ «Sending access» → Vercel (Preview **і** Production) →
-   `RESEND_API_KEY`, і Redeploy.
-4. ✅ `FROM_ADDRESS` у `lib/email/send.ts` = `SpinBuddy <no-reply@spinbuddy.pl>`. Поки домен
-   не «Verified», Resend відхилятиме листи з цієї адреси — тому мержити після кроку 3.
-5. Supabase Dashboard → Authentication → Settings → SMTP Settings: увімкнути "Custom SMTP",
+3. ✅ Resend «Verified»; ключ «Sending access» → Vercel `RESEND_API_KEY` (Preview і Production).
+4. ✅ `FROM_ADDRESS` у `lib/email/send.ts` = `SpinBuddy <no-reply@spinbuddy.pl>`.
+5. ✅ (окремий ключ Resend `supabase-smtp`; host `smtp.resend.com`, порт 465, user `resend`,
+   sender `no-reply@spinbuddy.pl`). Supabase Dashboard → Authentication → Settings → SMTP Settings: увімкнути "Custom SMTP",
    заповнити хостом/портом/ключем Resend (Resend → SMTP, окремий API-ключ з правами send-only).
    Це замінює листи Supabase (magic link тощо) на відправку через Resend з верифікованого
    домену — зараз вони йдуть зі стандартної Supabase-адреси.
@@ -75,6 +76,10 @@
    поточні (staging) значення. Повна таблиця — `README.md`, розділ «Середовища».
 5. Призначити собі роль адміна в **prod**-БД (SQL, той самий запит, що й у staging — деталі в
    PR слайсу I, `decisions.md` 2026-10-15).
+6. У prod-проєкті Auth повторити все, що вже налаштовано в поточному: шаблони **Magic Link** і
+   **Confirm signup** з `docs/email-templates/` (інакше лист без коду, а посилання працює лише
+   в тому ж браузері), Custom SMTP через Resend, Site URL/Redirect URLs `https://spinbuddy.pl`,
+   Rate Limits для листів, вхід через Google.
 
 **Як перевірити:** `pnpm prisma migrate status` проти prod-БД → «Database schema is up to
 date!». Відкрити Production-деплой, зареєструватись тестовим акаунтом — профіль і дані не
@@ -98,9 +103,9 @@ date!». Відкрити Production-деплой, зареєструватис�
 
 ## 6. День запуску
 
-1. **Бекап:** Supabase (prod) → Database → Backups — підтвердити, що є свіжий автоматичний
-   бекап (безкоштовний план Supabase робить щоденні; за потреби — ручний `pg_dump` перед самим
-   запуском).
+1. **Бекап:** на Free-плані Supabase бекапів, які можна відновити з дашборду, немає (вони з
+   Pro) — зробити ручний `pg_dump` (з `DIRECT_URL`, порт 5432, `pg_dump` версії 17) перед
+   запуском і далі щотижня; зберігати зашифровано, не в git, видаляти через 30 днів.
 2. **Перший `migrate deploy`:** якщо з кроку 4 минув час і накопичились нові міграції —
    `pnpm prisma migrate status` проти prod, потім `pnpm prisma migrate deploy`, перш ніж
    анонсувати запуск.

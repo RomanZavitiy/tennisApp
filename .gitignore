@@ -62,3 +62,6 @@ next-env.d.ts
 
 # Claude Code local files (launch config, worktrees, scratch)
 /.claude/
+
+# private owner notes (launch status, costs) — the repo is public
+/docs/private/
