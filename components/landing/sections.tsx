@@ -57,10 +57,10 @@ type Feature = {
 };
 
 // The bento grid's colour blocks (redesign): most tiles are white cards, a
-// few are solid forest or lime, so the grid reads as blocks, not as a list.
+// few are solid sage or gold, so the grid reads as blocks, not as a list.
 const BLOCKS = {
   forest: "border-transparent bg-brand text-brand-foreground",
-  lime: "border-transparent bg-highlight text-highlight-foreground",
+  gold: "border-transparent bg-highlight text-highlight-foreground",
 } as const;
 
 const FEATURES: Feature[] = [
@@ -78,7 +78,7 @@ const FEATURES: Feature[] = [
     icon: <TrendingUpIcon />,
     tone: "green",
     href: "/leaderboard",
-    block: "lime",
+    block: "gold",
   },
   { key: "today", icon: <ZapIcon />, tone: "orange", href: "/offers/today" },
   {
@@ -175,7 +175,7 @@ export function HowItWorks() {
                 delay={index * 0.1}
                 className="relative h-full rounded-3xl bg-brand p-6 text-brand-foreground sm:p-8"
               >
-                <span className="font-heading text-7xl leading-none font-extrabold text-highlight tabular-nums">
+                <span className="font-heading text-7xl leading-none font-extrabold text-primary tabular-nums dark:text-highlight">
                   {String(index + 1).padStart(2, "0")}
                 </span>
                 <h3 className="mt-6 text-2xl font-bold">

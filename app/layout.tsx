@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Outfit, Work_Sans } from "next/font/google";
+import { Geist_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getMessages, getTranslations } from "next-intl/server";
 
@@ -10,17 +10,11 @@ import { ThemeProvider } from "@/components/theme-provider";
 
 import "./globals.css";
 
-// The "Geometric Modern" pairing from the ui-ux-pro-max design system
-// (redesign 2026-11-16): Work Sans for body text, Outfit for headings. Both
-// with latin-ext, so Polish letters (ą, ę, ł, ś, ż…) come from the same font
-// instead of a system fallback.
-const body = Work_Sans({
+// One friendly face for body and headings (Grass redesign, 2026-12-17):
+// Plus Jakarta Sans, with latin-ext, so Polish letters (ą, ę, ł, ś, ż…) come
+// from the same font instead of a system fallback.
+const jakarta = Plus_Jakarta_Sans({
   variable: "--font-body",
-  subsets: ["latin", "latin-ext"],
-});
-
-const display = Outfit({
-  variable: "--font-display",
   subsets: ["latin", "latin-ext"],
 });
 
@@ -47,8 +41,8 @@ export const viewport: Viewport = {
   // The browser's own chrome follows the system setting (it can't see the
   // in-app theme switch): the page background of each theme.
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f6f8ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#0a120e" },
+    { media: "(prefers-color-scheme: light)", color: "#faf9f3" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c140f" },
   ],
 };
 
@@ -64,7 +58,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
       lang={locale}
       // next-themes sets the theme class on <html> before React hydrates.
       suppressHydrationWarning
-      className={`${body.variable} ${display.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${jakarta.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="min-h-full flex flex-col">
         <NextIntlClientProvider locale={locale} messages={messages}>

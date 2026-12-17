@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 // Initials get a colour picked from the name (UI refresh), so the same
 // player always looks the same and a list of them isn't a wall of grey.
 const INITIAL_TONES = [
-  "bg-lime-300 text-lime-950",
+  "bg-amber-200 text-amber-950",
   "bg-sky-300 text-sky-950",
   "bg-violet-300 text-violet-950",
   "bg-orange-300 text-orange-950",

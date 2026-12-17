@@ -114,14 +114,14 @@ function BrandPanel() {
 
   return (
     <aside className="relative hidden min-h-[30rem] overflow-hidden rounded-[2rem] bg-brand p-10 text-brand-foreground lg:sticky lg:top-24 lg:flex lg:flex-col lg:justify-between">
-      {/* The ball: one flat lime disc, cut off by the panel's corner. */}
+      {/* The ball: one flat gold disc, cut off by the panel's corner. */}
       <div
         aria-hidden
         className="absolute -top-24 -right-24 size-72 rounded-full bg-highlight"
       />
       <CourtLines className="absolute -right-24 -bottom-28 w-[34rem] rotate-[-18deg] text-brand-foreground/15" />
       <div className="relative">
-        <p className="text-xs font-extrabold tracking-[0.14em] text-highlight uppercase">
+        <p className="text-xs font-extrabold tracking-[0.14em] text-primary uppercase dark:text-highlight">
           {t("eyebrow")}
         </p>
         <p className="mt-3 max-w-sm font-heading text-5xl leading-[1.02] font-extrabold tracking-tight">

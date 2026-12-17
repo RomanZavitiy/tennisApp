@@ -27,7 +27,7 @@ const OFFER_PREVIEW = 3;
 
 // The hero's stat blocks, in order (redesign).
 const STAT_BLOCKS = [
-  "bg-brand text-brand-foreground [&_dd]:text-highlight",
+  "bg-brand text-brand-foreground [&_dd]:text-primary dark:[&_dd]:text-highlight",
   "bg-highlight text-highlight-foreground",
   "border bg-card",
 ] as const;
@@ -73,9 +73,7 @@ export default async function Home() {
             </p>
             <h1 className="mt-6 text-[2.75rem] leading-[1.04] font-extrabold sm:text-7xl xl:text-[5.25rem]">
               {t("title")}{" "}
-              <span className="marker inline-block -rotate-1">
-                {t("titleAccent")}
-              </span>
+              <span className="marker inline-block">{t("titleAccent")}</span>
             </h1>
             <p className="mt-7 max-w-xl text-lg text-muted-foreground sm:text-xl">
               {t("subtitle")}
@@ -102,7 +100,7 @@ export default async function Home() {
                 {secondary.label}
               </Link>
             </div>
-            {/* Three blocks, three colours: forest, lime, white. */}
+            {/* Three blocks, three colours: sage, gold, white. */}
             <dl className="mt-12 grid max-w-xl grid-cols-3 gap-3">
               {stats.map((stat, index) => (
                 <div
@@ -150,7 +148,7 @@ export default async function Home() {
                       <Link
                         href={`/clubs/${club.id}`}
                         tabIndex={copy ? -1 : undefined}
-                        className="font-heading text-2xl font-bold tracking-tight whitespace-nowrap transition-colors hover:text-highlight"
+                        className="font-heading text-2xl font-bold tracking-tight whitespace-nowrap transition-colors hover:text-primary dark:hover:text-highlight"
                       >
                         {club.name}
                       </Link>
