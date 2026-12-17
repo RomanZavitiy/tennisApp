@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getFormatter, getTranslations } from "next-intl/server";
+import { ExternalLink as ExternalLinkIcon } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -16,6 +17,7 @@ import {
 import { OfferCard } from "@/components/offer-card";
 import { buttonVariants } from "@/components/ui/button";
 import { getCurrentUser } from "@/lib/auth/require-user";
+import { bookingProviderInfo } from "@/lib/booking/provider-clubs";
 import { getCoachesForClub } from "@/lib/coaches/get-coaches";
 import {
   formatCheckedDate,
@@ -67,6 +69,11 @@ export default async function ClubPage({ params }: ClubPageProps) {
     ? await getCoachesForClub(club.id)
     : [];
 
+  // Booking hand-off (2026-12-03): name the outside system the button opens.
+  const provider =
+    club.bookingMode === "EXTERNAL_LINK"
+      ? await bookingProviderInfo(club.bookingUrl)
+      : null;
   const t = await getTranslations("ClubPage");
   const tSurface = await getTranslations("Surface");
   const tIndoor = await getTranslations("IndoorCourts");
@@ -162,14 +169,31 @@ export default async function ClubPage({ params }: ClubPageProps) {
           {t("bookACourt")}
         </Link>
       ) : (
-        <BookingLink
-          clubId={club.id}
-          bookingUrl={club.bookingUrl}
-          phone={club.phone}
-          className={buttonVariants({ className: "mt-6" })}
-          urlLabel={t("bookACourt")}
-          phoneLabel={t("callToBook")}
-        />
+        <div className="mt-6">
+          <BookingLink
+            clubId={club.id}
+            bookingUrl={club.bookingUrl}
+            phone={club.phone}
+            className={buttonVariants()}
+            urlLabel={
+              <>
+                {provider
+                  ? t("bookInProvider", { provider: provider.name })
+                  : t("bookACourt")}
+                <ExternalLinkIcon aria-hidden className="size-4" />
+              </>
+            }
+            phoneLabel={t("callToBook")}
+          />
+          {provider && club.bookingUrl && (
+            <p className="mt-2 text-sm text-muted-foreground">
+              {t("providerHint", {
+                provider: provider.name,
+                count: provider.clubCount,
+              })}
+            </p>
+          )}
+        </div>
       )}
 
       {/* Two columns on desktop (redesign): the club's facts on the left,

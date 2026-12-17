@@ -537,7 +537,9 @@
     "createOfferHere": "Dodaj ogłoszenie w tym klubie",
     "clubChat": "Czat klubu",
     "coachesHere": "Trenerzy w tym klubie",
-    "news": "Aktualności klubu"
+    "news": "Aktualności klubu",
+    "bookInProvider": "Zarezerwuj w {provider}",
+    "providerHint": "{count, plural, =1 {Potrzebne konto w {provider}.} other {Potrzebne konto w {provider} — to samo konto działa w # klubach w SpinBuddy.}}"
   },
   "FollowClubButton": {
     "follow": "Obserwuj",
@@ -640,7 +642,27 @@
     "markAsBooked": "Oznacz jako zarezerwowany",
     "marking": "Oznaczanie…",
     "bookACourtForThisGame": "Zarezerwuj kort na ten mecz",
-    "courtBooked": "Kort zarezerwowany"
+    "courtBooked": "Kort zarezerwowany",
+    "bookInProvider": "Zarezerwuj w {provider}",
+    "providerHint": "{count, plural, =1 {Potrzebne konto w {provider}.} other {Potrzebne konto w {provider} — to samo konto działa w # klubach w SpinBuddy.}}"
+  },
+  "CourtBookerCard": {
+    "booked": "Kort zarezerwowany",
+    "bookedWithDetails": "Kort zarezerwowany: {details}",
+    "bookedBy": "Rezerwacja: {name}",
+    "otherBooks": "{name} rezerwuje kort",
+    "otherBooksUnnamed": "Inny gracz rezerwuje kort",
+    "otherBooksHint": "Nic nie musisz robić — dostaniesz powiadomienie, gdy kort będzie zarezerwowany.",
+    "whoBooks": "Kto rezerwuje kort?",
+    "whoBooksHint": "Wystarczy jedna osoba — reszta nie musi nic robić.",
+    "illBookIt": "Ja zarezerwuję",
+    "saving": "Zapisywanie…",
+    "youBook": "Ty rezerwujesz kort",
+    "youBookHint": "Zarezerwuj w systemie klubu, a potem wpisz numer kortu — reszta dostanie powiadomienie.",
+    "whichCourt": "Który kort? (opcjonalnie)",
+    "whichCourtPlaceholder": "np. Kort 3, hala",
+    "markBooked": "Zarezerwowane",
+    "cantBookIt": "Jednak nie dam rady"
   },
   "JoinThread": {
     "messages": "Wiadomości"
@@ -852,7 +874,9 @@
     "blockOverlapsBooking": "Ten termin pokrywa się z prośbą albo potwierdzoną rezerwacją. Najpierw ją potwierdź albo odrzuć.",
     "blockOverlapsBlock": "Ten termin pokrywa się z inną blokadą. Wybierz inny termin.",
     "inviteNotFound": "To zaproszenie nie istnieje.",
-    "clubEventNotFound": "Ta aktualność już nie istnieje."
+    "clubEventNotFound": "Ta aktualność już nie istnieje.",
+    "courtChangedMeanwhile": "Ktoś właśnie zmienił, kto rezerwuje kort. Odśwież stronę.",
+    "courtDetailsTooLong": "Opis kortu może mieć najwyżej 80 znaków."
   },
   "SubmitResultRefusal": {
     "NOT_PARTICIPANT": "To nie jest Twój mecz.",

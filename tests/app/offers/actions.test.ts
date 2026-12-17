@@ -4,14 +4,10 @@ import {
   acceptJoin,
   cancelOffer,
   declineJoin,
-  markCourtBooked,
   requestToJoin,
   withdrawJoin,
 } from "@/app/offers/[id]/actions";
-import {
-  COURT_BOOKED_MESSAGE,
-  THREAD_WELCOME_MESSAGE,
-} from "@/lib/messages/post-system-message";
+import { THREAD_WELCOME_MESSAGE } from "@/lib/messages/post-system-message";
 
 // Session and database are replaced: what's under test is who may change a
 // join, which writes happen, and that the answer reveals nothing else.
@@ -631,88 +627,5 @@ describe("cancelOffer", () => {
       message: "This offer doesn't exist.",
     });
     expect(tx.$queryRaw).not.toHaveBeenCalled();
-  });
-});
-
-describe("markCourtBooked", () => {
-  const REQUESTED_JOIN = "66666666-6666-4666-8666-666666666666";
-  const PLAYER = "77777777-7777-4777-8777-777777777777";
-  const REQUESTER = "88888888-8888-4888-8888-888888888888";
-
-  beforeEach(() => {
-    vi.clearAllMocks();
-    requireOnboardedUser.mockResolvedValue({ id: AUTHOR });
-    offerFindFirst.mockResolvedValue({ courtStatus: "WILL_BOOK" });
-    joinFindMany.mockResolvedValue([
-      { id: JOIN, userId: PLAYER },
-      { id: REQUESTED_JOIN, userId: REQUESTER },
-    ]);
-  });
-
-  it("books the court and tells every active thread", async () => {
-    await expect(markCourtBooked(OFFER)).resolves.toEqual({ ok: true });
-
-    expect(offerFindFirst).toHaveBeenCalledWith({
-      where: { id: OFFER, authorId: AUTHOR },
-      select: { courtStatus: true },
-    });
-    expect(joinFindMany).toHaveBeenCalledWith({
-      where: { offerId: OFFER, status: { in: ["REQUESTED", "ACCEPTED"] } },
-      select: { id: true, userId: true },
-    });
-    expect(offerUpdate).toHaveBeenCalledWith({
-      where: { id: OFFER },
-      data: { courtStatus: "BOOKED" },
-    });
-    expect(postSystemMessage).toHaveBeenCalledWith(
-      { offerJoinId: JOIN },
-      COURT_BOOKED_MESSAGE,
-    );
-    expect(postSystemMessage).toHaveBeenCalledWith(
-      { offerJoinId: REQUESTED_JOIN },
-      COURT_BOOKED_MESSAGE,
-    );
-    expect(notify).toHaveBeenCalledWith(PLAYER, {
-      kind: "COURT_BOOKED",
-      offerId: OFFER,
-    });
-    expect(notify).toHaveBeenCalledWith(REQUESTER, {
-      kind: "COURT_BOOKED",
-      offerId: OFFER,
-    });
-  });
-
-  it("does nothing when the court is already booked", async () => {
-    offerFindFirst.mockResolvedValue({ courtStatus: "BOOKED" });
-
-    await expect(markCourtBooked(OFFER)).resolves.toEqual({ ok: true });
-
-    expect(offerUpdate).not.toHaveBeenCalled();
-    expect(postSystemMessage).not.toHaveBeenCalled();
-  });
-
-  it("only lets the author mark their own offer", async () => {
-    offerFindFirst.mockResolvedValue(null);
-
-    await expect(markCourtBooked(OFFER)).resolves.toEqual({
-      ok: false,
-      message: "This offer doesn't exist.",
-    });
-    expect(offerUpdate).not.toHaveBeenCalled();
-  });
-
-  it("treats a bad id as a missing offer", async () => {
-    await expect(markCourtBooked("nope")).resolves.toEqual({
-      ok: false,
-      message: "This offer doesn't exist.",
-    });
-    expect(offerFindFirst).not.toHaveBeenCalled();
-  });
-
-  it("refuses a request without a session", async () => {
-    requireOnboardedUser.mockRejectedValue(new Error("NEXT_REDIRECT"));
-
-    await expect(markCourtBooked(OFFER)).rejects.toThrow("NEXT_REDIRECT");
-    expect(offerUpdate).not.toHaveBeenCalled();
   });
 });

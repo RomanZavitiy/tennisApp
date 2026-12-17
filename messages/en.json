@@ -537,7 +537,9 @@
     "createOfferHere": "Create an offer at this club",
     "clubChat": "Club chat",
     "coachesHere": "Coaches at this club",
-    "news": "Club news"
+    "news": "Club news",
+    "bookInProvider": "Book in {provider}",
+    "providerHint": "{count, plural, =1 {You'll need a {provider} account.} other {You'll need a {provider} account — the same one works at # clubs on SpinBuddy.}}"
   },
   "FollowClubButton": {
     "follow": "Follow",
@@ -640,7 +642,27 @@
     "markAsBooked": "Mark it as booked",
     "marking": "Marking…",
     "bookACourtForThisGame": "Book a court for this game",
-    "courtBooked": "Court booked"
+    "courtBooked": "Court booked",
+    "bookInProvider": "Book in {provider}",
+    "providerHint": "{count, plural, =1 {You'll need a {provider} account.} other {You'll need a {provider} account — the same one works at # clubs on SpinBuddy.}}"
+  },
+  "CourtBookerCard": {
+    "booked": "Court booked",
+    "bookedWithDetails": "Court booked: {details}",
+    "bookedBy": "Booked by {name}",
+    "otherBooks": "{name} is booking the court",
+    "otherBooksUnnamed": "Another player is booking the court",
+    "otherBooksHint": "Nothing to do on your side — you'll get a notification once it's booked.",
+    "whoBooks": "Who books the court?",
+    "whoBooksHint": "One of you is enough — the others won't need to do a thing.",
+    "illBookIt": "I'll book it",
+    "saving": "Saving…",
+    "youBook": "You're booking the court",
+    "youBookHint": "Book it in the club's system, then note which court you got — the others get notified.",
+    "whichCourt": "Which court did you get? (optional)",
+    "whichCourtPlaceholder": "e.g. Court 3, indoor",
+    "markBooked": "Booked",
+    "cantBookIt": "I can't book it after all"
   },
   "JoinThread": {
     "messages": "Messages"
@@ -852,7 +874,9 @@
     "blockOverlapsBooking": "That time overlaps a request or confirmed booking. Confirm or decline it first.",
     "blockOverlapsBlock": "That time overlaps another block. Pick a different time.",
     "inviteNotFound": "This invite doesn't exist.",
-    "clubEventNotFound": "This news item no longer exists."
+    "clubEventNotFound": "This news item no longer exists.",
+    "courtChangedMeanwhile": "Someone just changed who's booking the court. Refresh to see the latest.",
+    "courtDetailsTooLong": "Keep the court note under 80 characters."
   },
   "SubmitResultRefusal": {
     "NOT_PARTICIPANT": "This isn't your match.",

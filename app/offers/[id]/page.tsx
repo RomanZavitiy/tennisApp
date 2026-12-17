@@ -23,6 +23,9 @@ import { ShareOfferButton } from "@/components/share-offer-button";
 import { buttonVariants } from "@/components/ui/button";
 import { WaitlistSection } from "@/components/waitlist-section";
 import { getCurrentUser } from "@/lib/auth/require-user";
+import { bookingProviderInfo } from "@/lib/booking/provider-clubs";
+import { courtBookerOf, courtCardKind } from "@/lib/offers/court-booker";
+import type { CourtBookerView } from "@/components/court-booker-card";
 import { joinRefusal } from "@/lib/offers/join-rules";
 import { waitlistJoinRefusal } from "@/lib/offers/waitlist-rules";
 import { formatKrakowTimeRange } from "@/lib/offers/krakow-time";
@@ -138,6 +141,17 @@ export default async function OfferPage({
       ? await getDoublesGameView(offer.id, viewer.id)
       : null;
 
+  // Booking hand-off (2026-12-03): which outside system the club's link
+  // opens, and the "who books the court?" card for the game's players.
+  const provider =
+    offer.club?.bookingMode === "EXTERNAL_LINK"
+      ? await bookingProviderInfo(offer.club.bookingUrl)
+      : null;
+  const courtView =
+    offer.club?.bookingMode === "EXTERNAL_LINK" && viewer
+      ? courtBookerViewFor(details, viewer.id)
+      : null;
+
   const t = await getTranslations("OfferPage");
   const tOfferLabels = await getTranslations("OfferLabels");
   const tSurface = await getTranslations("Surface");
@@ -233,6 +247,8 @@ export default async function OfferPage({
               courtStatus={offer.courtStatus}
               startsAt={offer.startsAt}
               durationMinutes={offer.durationMinutes}
+              provider={provider}
+              courtView={courtView}
             />
           )}
           {offer.comment && (
@@ -284,6 +300,39 @@ export default async function OfferPage({
       </div>
     </PageShell>
   );
+}
+
+function courtBookerViewFor(
+  details: OfferDetails,
+  viewerId: string,
+): CourtBookerView | null {
+  const { offer } = details;
+  const state = {
+    status: offer.status,
+    startsAt: offer.startsAt,
+    authorId: offer.author.id,
+    courtStatus: offer.courtStatus,
+    courtBookerId: offer.courtBookerId,
+  };
+  const kind = courtCardKind(
+    { ...state, acceptedCount: details.acceptedCount },
+    { id: viewerId, isParticipant: details.isParticipant },
+    new Date(),
+  );
+  const bookerId = courtBookerOf(state);
+  const bookerName =
+    offer.courtBooker?.name ??
+    (bookerId === offer.author.id ? offer.author.name : null);
+  switch (kind) {
+    case null:
+      return null;
+    case "BOOKED":
+      return { kind, bookerName, courtDetails: offer.courtDetails };
+    case "OTHER_BOOKS":
+      return { kind, bookerName };
+    default:
+      return { kind };
+  }
 }
 
 function PlayerView({

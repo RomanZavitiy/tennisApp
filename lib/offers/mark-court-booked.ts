@@ -18,10 +18,18 @@ import { notify } from "@/lib/notifications/notify";
 export async function markOfferCourtBooked(
   offerId: string,
   actorId: string,
+  /**
+   * Booking hand-off (2026-12-03): set when a player of the game booked it
+   * themselves. They're recorded as the booker with what they noted, and
+   * everyone else in the game — the author included, when it wasn't them —
+   * hears about it; the booker doesn't notify themselves. Left out for
+   * staff confirming a SpinBuddy booking (K.21), which works as before.
+   */
+  byPlayer?: { courtDetails: string | null },
 ): Promise<void> {
   const offer = await db.sparringOffer.findUnique({
     where: { id: offerId },
-    select: { courtStatus: true },
+    select: { courtStatus: true, authorId: true },
   });
   if (!offer || offer.courtStatus === "BOOKED") {
     return;
@@ -33,12 +41,22 @@ export async function markOfferCourtBooked(
   });
   await db.sparringOffer.update({
     where: { id: offerId },
-    data: { courtStatus: "BOOKED" },
+    data: byPlayer
+      ? {
+          courtStatus: "BOOKED",
+          courtBookerId: actorId,
+          courtDetails: byPlayer.courtDetails,
+        }
+      : { courtStatus: "BOOKED" },
   });
+  const recipients = activeJoins.map((join) => join.userId);
+  if (byPlayer) {
+    recipients.push(offer.authorId);
+  }
   await Promise.all(
-    activeJoins.map((join) =>
-      notify(join.userId, { kind: "COURT_BOOKED", offerId }),
-    ),
+    recipients
+      .filter((userId) => !byPlayer || userId !== actorId)
+      .map((userId) => notify(userId, { kind: "COURT_BOOKED", offerId })),
   );
   await Promise.all(
     activeJoins.map((join) =>
