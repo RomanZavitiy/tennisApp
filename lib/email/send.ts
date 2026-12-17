@@ -1,14 +1,14 @@
 import { Resend } from "resend";
 
-// The one place `resend` is called (task 5.1-5.2). Without a verified
-// domain, Resend only delivers to the account owner's address regardless of
-// `to` (decision 2026-09-24) — expected at this stage, not a bug here. In
-// dev, nothing goes out at all: "у dev листи не йдуть реальним людям" (this
+// The one place `resend` is called (task 5.1-5.2). The sender is on
+// spinbuddy.pl, verified in Resend (task 5.13) — Resend refuses any `from`
+// outside a verified domain, so changing the address means verifying its
+// domain first. In dev, nothing goes out at all: "у dev листи не йдуть реальним людям" (this
 // session's prompt) — a local `pnpm dev` would otherwise email the owner on
 // every test request. Preview and production both have NODE_ENV=production
 // (Next.js sets it for any `next build`/`next start`), so this only
 // suppresses local development, not Vercel's preview deploys.
-const FROM_ADDRESS = "SpinBuddy <onboarding@resend.dev>";
+const FROM_ADDRESS = "SpinBuddy <no-reply@spinbuddy.pl>";
 
 export type SendEmailInput = {
   to: string;

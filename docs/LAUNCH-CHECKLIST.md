@@ -6,13 +6,15 @@
 
 ## 1. Домен і листи (5.13 → 1.19)
 
-1. Купити/підключити домен (якщо ще немає).
-2. Додати домен у Resend (dashboard.resend.com → Domains → Add Domain), додати DNS-записи
-   (SPF/DKIM/DMARC), які Resend покаже, у DNS-провайдера домену.
+1. ✅ Домен `spinbuddy.pl` (home.pl, до 7.12.2027; продовження 221 zł — до листопада 2027
+   перенести до дешевшого реєстратора з kodem AuthInfo). DNS у home.pl: A `@` і CNAME `www` на
+   Vercel (`www` → 308 на `spinbuddy.pl`).
+2. ✅ Домен у Resend (регіон EU), DNS-записи DKIM/SPF/DMARC додані в home.pl.
 3. Дочекатись статусу «Verified» у Resend (може зайняти до кількох годин — DNS-пропагація).
-4. У `lib/email/send.ts` замінити `FROM_ADDRESS = "MatchFinder Kraków <onboarding@resend.dev>"`
-   на адресу з верифікованого домену (напр. `no-reply@твійдомен.pl`) — окремий маленький PR,
-   не ця сесія, бо домену ще нема.
+   Потім Resend → API Keys → ключ «Sending access» → Vercel (Preview **і** Production) →
+   `RESEND_API_KEY`, і Redeploy.
+4. ✅ `FROM_ADDRESS` у `lib/email/send.ts` = `SpinBuddy <no-reply@spinbuddy.pl>`. Поки домен
+   не «Verified», Resend відхилятиме листи з цієї адреси — тому мержити після кроку 3.
 5. Supabase Dashboard → Authentication → Settings → SMTP Settings: увімкнути "Custom SMTP",
    заповнити хостом/портом/ключем Resend (Resend → SMTP, окремий API-ключ з правами send-only).
    Це замінює листи Supabase (magic link тощо) на відправку через Resend з верифікованого
@@ -80,13 +82,16 @@ date!». Відкрити Production-деплой, зареєструватис�
 
 ## 5. Тексти Regulamin і Privacy Policy (6.11, 6.12)
 
-1. `/terms` і `/privacy` зараз показують Draft-банер і один абзац-заповнювач
-   (`app/terms/page.tsx`, `app/privacy/page.tsx`, `messages/en.json`/`pl.json`, ключі
-   `TermsPage`/`PrivacyPage`). Передати юристу/людині для написання реального тексту (EN і PL).
-2. Коли текст готовий: замінити `placeholder`-рядки в обох `messages/*.json` реальним текстом,
-   прибрати `draftNotice`-банер (або саму умову показу в коді).
-3. Підняти `CURRENT_CONSENT_VERSION` у `lib/legal/consent.ts` на нову дату — це і новим, і
-   наявним користувачам покаже екран згоди ще раз для оновленого тексту.
+1. ✅ Текст написано (EN і PL, `messages/*.json`, ключі `TermsPage.sections` /
+   `PrivacyPage.sections`; Draft-банер прибрано; `CURRENT_CONSENT_VERSION` = `2026-12-08`).
+   Писався з нуля під функції SpinBuddy — **не перевірений юристом**; бажано показати юристу
+   до анонсу, особливо розділи про відповідальність і передачу даних поза ЄЕЗ.
+2. ✅ Оператор і адреса для кореспонденції — `lib/legal/operator.ts` (RODO art. 13 вимагає їх
+   на сторінці). Адреса поки без номера квартири — дописати, якщо листи не доходять.
+3. Якщо пізніше міняється сам текст — знову підняти `CURRENT_CONSENT_VERSION`. Зміна лише
+   контактів в `operator.ts` нової згоди не потребує.
+4. Тексти обіцяють: бекапи ≤ 30 днів, статистика PostHog ≤ 12 міс., помилки Sentry ≤ 90 днів.
+   Виставити ці терміни в налаштуваннях PostHog/Sentry і не тримати `pg_dump` довше 30 днів.
 
 **Як перевірити:** `/terms` і `/privacy` без банера «Draft»; наявний тестовий акаунт при
 наступному вході бачить `/consent` (бо версія змінилась).
