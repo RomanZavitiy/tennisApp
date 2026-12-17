@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 // A small solid block that holds an icon (redesign): one loud colour per
 // tile, flat — no tint, no ring.
 const TONES = {
-  green: "bg-brand text-highlight",
+  green: "bg-brand text-primary dark:text-highlight",
   ball: "bg-highlight text-highlight-foreground",
   blue: "bg-sky-300 text-sky-950",
   violet: "bg-violet-300 text-violet-950",
