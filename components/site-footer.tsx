@@ -36,7 +36,7 @@ export function SiteFooter() {
     <footer className="mt-20 border-t bg-card">
       <div className="container-page grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr]">
         <div>
-          <SiteLogo alt="" />
+          <SiteLogo alt="" className="h-9" />
           <p className="mt-5 max-w-sm text-muted-foreground">{t("tagline")}</p>
         </div>
         {columns.map((column) => (
