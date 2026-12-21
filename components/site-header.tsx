@@ -50,9 +50,9 @@ export async function SiteHeader() {
       <header className="sticky top-0 z-40 px-3 pt-3 sm:px-4">
         <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between gap-4 rounded-full border bg-card/85 pr-2 pl-4 shadow-sm backdrop-blur-lg backdrop-saturate-150 sm:pl-5">
           <Link href="/" className="flex shrink-0 items-center">
-            {/* The wordmark's text is the site name, so it is the link's
-                accessible name. */}
-            <SiteLogo alt={tMetadata("siteName")} />
+            {/* The wordmark is part of the image, so the site name is its alt
+                text: the link keeps the same accessible name as before. */}
+            <SiteLogo alt={tMetadata("siteName")} priority className="h-9" />
           </Link>
 
           {/* Tennis or padel (slice PD1): on every screen size, next to
