@@ -31,6 +31,20 @@ describe("robotsRules", () => {
   });
 });
 
+describe("crawl traps", () => {
+  it("keeps crawlers out of booking grids and filter combinations", () => {
+    expect(DISALLOWED_PATHS).toEqual(
+      expect.arrayContaining(["/clubs/*/book", "/clubs?", "/offers?"]),
+    );
+  });
+
+  it("still lets them read the lists and club pages themselves", () => {
+    expect(DISALLOWED_PATHS).not.toContain("/clubs");
+    expect(DISALLOWED_PATHS).not.toContain("/clubs/");
+    expect(DISALLOWED_PATHS).not.toContain("/offers");
+  });
+});
+
 describe("isProductionDeployment", () => {
   afterEach(() => {
     vi.unstubAllEnvs();

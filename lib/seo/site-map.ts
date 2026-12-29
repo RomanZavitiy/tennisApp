@@ -33,6 +33,13 @@ export const DISALLOWED_PATHS = [
   "/account-deleted",
   "/offers/new",
   "/players/",
+  // Endless variations of pages that are already listed: every day of a
+  // booking grid, every combination of filters. A crawler following them
+  // downloads the same few pages thousands of times.
+  "/clubs/*/book",
+  "/clubs/*/chat",
+  "/clubs?",
+  "/offers?",
 ];
 
 export function isProductionDeployment(): boolean {

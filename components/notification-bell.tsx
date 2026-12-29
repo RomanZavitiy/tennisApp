@@ -17,7 +17,9 @@ const REFRESH_MS = 60_000;
 // The header bell (slice K2b). The root layout isn't re-rendered on client
 // navigation, so the count the server rendered would go stale: the bell
 // recounts itself on every page change, every minute, and whenever a page
-// marks notifications read.
+// marks notifications read. A tab nobody is looking at stays quiet (each
+// recount is a server call, and one forgotten tab made about 1500 a day) and
+// catches up as soon as it is shown again.
 export function NotificationBell({ initialCount }: { initialCount: number }) {
   const t = useTranslations("NotificationBell");
   const pathname = usePathname();
@@ -26,6 +28,9 @@ export function NotificationBell({ initialCount }: { initialCount: number }) {
   useEffect(() => {
     let active = true;
     const refresh = () => {
+      if (document.visibilityState === "hidden") {
+        return;
+      }
       void unreadNotificationCount().then((unread) => {
         if (active) {
           setCount(unread);
@@ -35,10 +40,12 @@ export function NotificationBell({ initialCount }: { initialCount: number }) {
     refresh();
     const timer = setInterval(refresh, REFRESH_MS);
     window.addEventListener(NOTIFICATIONS_CHANGED_EVENT, refresh);
+    document.addEventListener("visibilitychange", refresh);
     return () => {
       active = false;
       clearInterval(timer);
       window.removeEventListener(NOTIFICATIONS_CHANGED_EVENT, refresh);
+      document.removeEventListener("visibilitychange", refresh);
     };
   }, [pathname]);
 
