@@ -7,6 +7,7 @@ import { RegisterServiceWorker } from "@/components/register-service-worker";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
+import { clientMessages } from "@/lib/i18n/client-messages";
 
 import "./globals.css";
 
@@ -51,7 +52,9 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   // (proxy.ts sets it on first visit; i18n/request.ts reads it on every
   // request) — never from the browser alone past the first visit.
   const locale = await getLocale();
-  const messages = await getMessages();
+  // Only what browser-side components read: the rest would be dead weight in
+  // every page (lib/i18n/client-messages.ts).
+  const messages = clientMessages(await getMessages());
 
   return (
     <html

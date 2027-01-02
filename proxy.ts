@@ -59,6 +59,7 @@ export const config = {
     // js/webmanifest (task 5.14): the service worker (public/sw.js) and the
     // generated manifest (app/manifest.ts) both have to load before anyone
     // has signed in, to install the app at all.
-    "/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|js|webmanifest)$).*)",
+    // api/cron checks its own secret and has no session or language.
+    "/((?!api/cron$|_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|ico|txt|xml|js|webmanifest)$).*)",
   ],
 };
